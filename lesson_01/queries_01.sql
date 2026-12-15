@@ -11,9 +11,16 @@ and f.rating = 'PG-13';
 select f.title, f.special_features, f.release_year
 	from film f
 where f.special_features like '%Deleted Scenes%'
-		and title like 'c%'
+		and title like 'c%';
 
-# 3) All active customers
+# 3) All active customers and count how many there are
+
+select count(*)
+from(
+	select *
+    from customer
+	where active = 1
+) as active_customers
 
 # 4) Names of customers who rented a movie on 26th July 2005
 
