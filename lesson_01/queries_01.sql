@@ -42,6 +42,9 @@ SELECT COUNT(DISTINCT c.last_name) FROM customer c;
 
 # 6) How many rentals we do on each day?
 
+select date(rental_date) d, count(*) from rental
+group by date(rental_date);
+
 # 7) All Sci-fi films in our catalogue
 
 # 8) Customers and how many movies they rented from us so far?
