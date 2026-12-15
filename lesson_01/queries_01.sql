@@ -2,25 +2,25 @@
 
 # 1) All films with PG-13 films with rental rate of 2.99 or lower
 
-select * from film f
-where f.rental_rate <= 2.99
-and f.rating = 'PG-13';
+SELECT * FROM film f
+WHERE f.rental_rate <= 2.99
+AND f.rating = 'PG-13';
 
 # 2) All films starting with the letter c, that have deleted scenes
 
-select f.title, f.special_features, f.release_year
-	from film f
-where f.special_features like '%Deleted Scenes%'
-		and title like 'c%';
+SELECT f.title, f.special_features, f.release_year
+	FROM film f
+WHERE f.special_features LIKE '%Deleted Scenes%'
+		AND title LIKE 'c%';
 
 # 3) All active customers and count how many there are
 
-select count(*)
-from(
-	select *
-    from customer
-	where active = 1
-) as active_customers
+SELECT COUNT(*)
+FROM(
+	SELECT *
+    FROM customer
+	WHERE active = 1
+) AS active_customers
 
 # 4) Names of customers who rented a movie on 26th July 2005
 
