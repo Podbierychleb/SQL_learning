@@ -20,9 +20,13 @@ FROM(
 	SELECT *
     FROM customer
 	WHERE active = 1
-) AS active_customers
+) AS active_customers;
 
 # 4) Names of customers who rented a movie on 26th July 2005
+
+SELECT r.rental_id, r.rental_date, c.first_name, c.last_name FROM rental r
+JOIN customer c ON c.customer_id = r.customer_id
+WHERE DATE(r.rental_date) = '2005-07-26';
 
 # 5) Distinct names of customers who rented a movie on 26th July 2005
 
