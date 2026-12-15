@@ -31,6 +31,11 @@ WHERE DATE(r.rental_date) = '2005-07-26';
 
 # 5) Distinct names of customers who rented a movie on 26th July 2005
 
+SELECT DISTINCT r.customer_id,
+		CONCAT(c.first_name,' ', c.last_name) 'Full name' FROM rental r
+JOIN customer c ON c.customer_id = r.customer_id
+WHERE DATE(r.rental_date) = '2005-07-26';
+
 # H1) How many distinct last names we have in the data?
 
 # 6) How many rentals we do on each day?
