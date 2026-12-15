@@ -24,7 +24,8 @@ FROM(
 
 # 4) Names of customers who rented a movie on 26th July 2005
 
-SELECT r.rental_id, r.rental_date, c.first_name, c.last_name FROM rental r
+SELECT r.rental_id, r.rental_date,
+		concat(c.first_name,' ', c.last_name) 'Full name' FROM rental r
 JOIN customer c ON c.customer_id = r.customer_id
 WHERE DATE(r.rental_date) = '2005-07-26';
 
