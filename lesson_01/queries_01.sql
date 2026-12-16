@@ -66,7 +66,12 @@ JOIN customer c ON c.customer_id = r.customer_id
 GROUP BY r.customer_id
 ORDER BY COUNT(*) DESC;
 
-# 9) Which movies should we discontinue from our catalogue (less than 5 lifetime rentals)
+# 9) Which movies should we discontinue from our catalogue (less than 2 lifetime rentals)
+
+SELECT inventory_id, COUNT(*) FROM rental r
+GROUP BY inventory_id
+HAVING COUNT(*) < 2
+ORDER BY COUNT(*);
 
 # 10) Which movies are not returned yet?
 
