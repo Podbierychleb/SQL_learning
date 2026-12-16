@@ -74,9 +74,16 @@ WITH low_rentals as
 	HAVING COUNT(*) < 2)
 SELECT low_rentals.inventory_id, i.film_id, f.title FROM low_rentals
 JOIN inventory i ON i.inventory_id = low_rentals.inventory_id
-JOIN film f ON f.film_id = i.film_id
+JOIN film f ON f.film_id = i.film_id;
 
 # 10) Which movies are not returned yet?
+
+SELECT rental_date, customer_id, i.film_id, f.title
+FROM rental r
+JOIN inventory i ON i.inventory_id = r.inventory_id
+JOIN film f ON f.film_id = i.film_id
+WHERE r.return_date IS NULL
+ORDER BY f.title;
 
 # H2) How much money and rentals we make for Store 1 by day?
 # What are the three top earning days so far?
