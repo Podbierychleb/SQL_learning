@@ -68,12 +68,17 @@ ORDER BY COUNT(*) DESC;
 
 # 9) Which movies should we discontinue from our catalogue (less than 2 lifetime rentals)
 
-SELECT inventory_id, COUNT(*) FROM rental r
-GROUP BY inventory_id
-HAVING COUNT(*) < 2
-ORDER BY COUNT(*);
+WITH low_rentals as
+	(SELECT inventory_id, COUNT(*) FROM rental r
+	GROUP BY inventory_id
+	HAVING COUNT(*) < 2)
+SELECT low_rentals.inventory_id, i.film_id, f.title FROM low_rentals
+JOIN inventory i ON i.inventory_id = low_rentals.inventory_id
+JOIN film f ON f.film_id = i.film_id
 
 # 10) Which movies are not returned yet?
 
 # H2) How much money and rentals we make for Store 1 by day?
 # What are the three top earning days so far?
+
+
