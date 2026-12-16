@@ -54,9 +54,17 @@ LIMIT 1;
 
 # 7) All Sci-fi films in our catalogue
 
-select * from category;
+SELECT fc.film_id, f.title, fc.category_id, c.name FROM film_category fc
+JOIN category c ON c.category_id = fc.category_id
+JOIN film f ON f.film_id = fc.film_id
+WHERE c.name = 'Sci-Fi';
 
 # 8) Customers and how many movies they rented from us so far?
+
+SELECT r.customer_id, c.first_name, c.last_name, COUNT(*) 'Count' FROM rental r
+JOIN customer c ON c.customer_id = r.customer_id
+GROUP BY r.customer_id
+ORDER BY COUNT(*) DESC;
 
 # 9) Which movies should we discontinue from our catalogue (less than 5 lifetime rentals)
 
