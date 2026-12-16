@@ -40,12 +40,12 @@ WHERE DATE(r.rental_date) = '2005-07-26';
 
 SELECT COUNT(DISTINCT c.last_name) FROM customer c;
 
-# 6) How many rentals we do on each day?
+# 6a) How many rentals we do on each day?
 
 SELECT DATE(rental_date) d, COUNT(*) FROM rental
 GROUP BY DATE(rental_date);
 
-# 6a) Show the higest amount of rentals in a day and the date. 
+# 6b) Show the higest amount of rentals in a day and the date. 
 
 SELECT DATE(rental_date) d, COUNT(*) FROM rental
 GROUP BY DATE(rental_date)
@@ -53,6 +53,8 @@ ORDER BY COUNT(*) DESC
 LIMIT 1;
 
 # 7) All Sci-fi films in our catalogue
+
+select * from category;
 
 # 8) Customers and how many movies they rented from us so far?
 
