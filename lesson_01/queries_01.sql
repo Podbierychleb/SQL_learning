@@ -86,6 +86,14 @@ WHERE r.return_date IS NULL
 ORDER BY f.title;
 
 # H2) How much money and rentals we make for Store 1 by day?
+
+SELECT date(rental_date), r.staff_id, amount
+from rental r
+join payment p on p.rental_id = r.rental_id
+where r.staff_id = '1';
+select sum(amount)
+from rental r;
+
 # What are the three top earning days so far?
 
 
